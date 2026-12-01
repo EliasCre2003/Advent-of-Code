@@ -117,7 +117,7 @@ def main():
         try:    
             inp = input('Year: ')
             if len(inp) == 0:
-                year = today.year()
+                year = today.year
             else:
                 year = int(inp)
             break
@@ -127,7 +127,7 @@ def main():
         try:    
             inp = input('Day: ')
             if len(inp) == 0:
-                day = today.day()
+                day = today.day
             else:
                 day = int(inp)
             break
