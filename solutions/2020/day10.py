@@ -1,5 +1,3 @@
-from functools import cache
-
 TEST = True
 
 
@@ -15,11 +13,23 @@ def part1(data: str) -> str:
 
 
 def part2(data: str) -> str:
-    # ratings = set(map(int, data.splitlines()))
+    ratings = sorted(map(int, data.splitlines()))
+    final_rating = ratings[-1]
     
-    # def recursive(rating: int, ratings: set[int]) -> bool:
-        
-    ...
+    def recursive(rating: int, ratings: list[int], cache: dict[tuple[int, list[int]], int] = {}) -> int:
+        if (key := (rating, tuple(ratings))) in cache:
+            return cache[key]
+        if rating == final_rating:
+            return 1
+        total = 0
+        for i in range(len(ratings)):
+            next_rating = ratings[i]
+            diff = next_rating - rating
+            if diff <= 3: total += recursive(next_rating, ratings[i+1:])
+        cache[key] = total
+        return total
+
+    return recursive(0, ratings)
 
 
 def load_input(test: bool = False) -> str:
