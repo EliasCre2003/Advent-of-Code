@@ -1,56 +1,20 @@
-# from math 
+from math import prod
+from toolbox.list import unique_by_frequency
+
 
 TEST = True
 
 
-def part1(data: str) -> str:
-    ids = list(map(int, data.splitlines()))
+def generate_ordered_list(data: str) -> list[int]:
+    return unique_by_frequency(map(int, data.splitlines()))
 
-    occurences: dict[int, int] = {}
-    for _id in ids:
-        if _id not in occurences:
-            occurences[_id] = 1
-        else:
-            occurences[_id] += 1
 
-    id_occ = [(k, v) for k, v in occurences.items()]
-
-    most_common: set[int] = set()
-    for _ in range(3):
-        best = max(id_occ, key=lambda x: x[1])
-        most_common.add(best)
-        id_occ.remove(best)
-
-    prod = 1
-    for _id in most_common:
-        prod *= _id[0]
-
-    return prod
+def part1(data: str) -> str:  
+    return prod(generate_ordered_list(data)[-3:])
 
 
 def part2(data: str) -> str:
-    ids = list(map(int, data.splitlines()))
-    
-    occurences: dict[int, int] = {}
-    for _id in ids:
-        if _id not in occurences:
-            occurences[_id] = 1
-        else:
-            occurences[_id] += 1
-
-    id_occ = [(k, v) for k, v in occurences.items()]
-    
-    most_common: set[int] = set()
-    for _ in range(3):
-        best = min(id_occ, key=lambda x: x[1])
-        most_common.add(best)
-        id_occ.remove(best)
-
-    prod = 1
-    for _id in most_common:
-        prod *= _id[0]
-
-    return prod
+    return prod(generate_ordered_list(data)[:3])
 
 
 def load_input(test: bool = False) -> str:
