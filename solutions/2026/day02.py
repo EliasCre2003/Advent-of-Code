@@ -20,8 +20,7 @@ def part1(data: str) -> str:
 def part2(data: str) -> str:
     order = "rvbgyo"
     counts = Counter(data)
-    new_program = ''.join([c * counts[c] for c in order])
-    return part1(new_program)
+    return sum(6 * counts[c] - 1 for c in order) + 1
 
 
 def load_input(test: bool = False) -> str:
