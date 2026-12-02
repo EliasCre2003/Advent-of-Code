@@ -20,7 +20,19 @@ def part1(data: str) -> str:
 
 
 def part2(data: str) -> str:
-    ...
+    program = list(data)
+    new_program = []
+    i1 = 0
+    order = ['r', 'v', 'b', 'g', 'y', 'o']
+    while len(new_program) < len(data):
+        i2 = 0
+        while i2 < len(program):
+            if program[i2] == order[i1]:
+                new_program.append(program.pop(i2))
+            else:
+                i2 += 1
+        i1 += 1
+    return part1(new_program)
 
 
 def load_input(test: bool = False) -> str:
