@@ -9,6 +9,12 @@ from dotenv import load_dotenv
 from setup import fetch_day_input, save_day_input, fetch_day_test, save_day_test
 
 
+def generate_session() -> requests.Session:
+    session = requests.Session()
+    session.cookies.set('session', os.getenv('SESSION_COOKIE'))
+    return session
+
+
 def run(year: int, day: int, part: int | None = None, test: bool = True, submit: bool = False, session: requests.Session | None = None) -> None:
     module_name = f"solutions.{year}.day{day:02d}"
     try:
@@ -16,6 +22,8 @@ def run(year: int, day: int, part: int | None = None, test: bool = True, submit:
     except ModuleNotFoundError:
         print(f"Solution not found: {module_name}")
         return
+    
+    if session is None: session = generate_session()
 
     file_input_directory = f"inputs/{year}/day{day:02d}_{'test' if test else 'input'}.txt"
     if not os.path.isfile(file_input_directory):
@@ -25,55 +33,86 @@ def run(year: int, day: int, part: int | None = None, test: bool = True, submit:
     with open(file_input_directory, "r") as f:
         input_data = f.read().strip()
 
-    if session is None:
-        session = requests.Session()
-        session.cookies.set('session', os.getenv('SESSION_COOKIE'))
-    soup = BeautifulSoup(
-        session.get(f"https://adventofcode.com/{year}").text,
-        "html.parser"
-    )
+    n_stars = fetch_stars(year, day, session)
 
     parts = [part] if part else [1, 2]
-    for p in parts:
-        fn = getattr(mod, f"part{p}", None)
+    for current_part in parts:
+        fn = getattr(mod, f"part{current_part}", None)
         if fn is None:
-            print(f"Part {p}: not implemented")
+            print(f"Part {current_part}: not implemented")
             continue
 
         start = time.perf_counter()
         result = fn(input_data)
         elapsed_ms = (time.perf_counter() - start) * 1000
-        print(f"Part {p}: {result} ({elapsed_ms:.3f} ms)")
         
-        if test or not submit: continue
-
-        day_element = soup.main.pre.find("a", {"href": f"/{year}/day/{day}"})
-        star_data = day_element["aria-label"].removeprefix(f"Day {day}, ")
-
-        if star_data == "two stars":
-            print(f"Part {p} already solved.")
-
-        elif star_data == "one star":
-            if p == 1:
-                print(f"Part {p} already solved.")
+        if result is None:
+            print(f"Part {current_part}: not implemented")
+            continue
+        
+        print(f"Part {current_part}: {result} ({elapsed_ms:.3f} ms). ", end="")
+        
+        if test:
+            print() 
+            continue
+        
+        def report_answer_correctness():
+            correct_answer = fetch_answer(year, day, current_part, session)
+            if str(result) == correct_answer:
+                print(f"Correct!")
             else:
-                submit = input(f"Part {p} not solved yet. Do you want to submit your answer: {result}? (y/n): ")
+                print(f"Wrong, the correct answer is {correct_answer}")
+        
+        match n_stars:
+            case 2: 
+                report_answer_correctness()
+            case 1:
+                if current_part == 1:
+                    report_answer_correctness()
+                else:
+                    if not submit: continue
+                    submit = input(f"Part {current_part} not solved yet. Do you want to submit your answer: {result}? (y/n): ")
+                    if submit == "y":
+                        post_answer(year, day, result, current_part, session)
+            case 0:
+                if current_part != 1:
+                    continue
+                if not submit: continue
+                submit = input(f"Part {current_part} not solved yet. Do you want to submit your answer: {result}? (y/n): ")
                 if submit == "y":
-                    post_answer(year, day, result, p, session)
-        else:
-            if p != 1:
-                continue
-            submit = input(f"Part {p} not solved yet. Do you want to submit your answer: {result}? (y/n): ")
-            if submit == "y":
-                post_answer(year, day, result, p, session)
+                    post_answer(year, day, result, current_part, session)
+
+
+
+def fetch_stars(year: int, day: int, session: requests.Session | None = None) -> int:
+    if session is None: session = generate_session()
+    soup = BeautifulSoup(
+        session.get(f"https://adventofcode.com/{year}").text,
+        "html.parser"
+    )
+    day_element = soup.main.pre.find("a", {"href": f"/{year}/day/{day}"})
+    star_data = day_element["aria-label"].removeprefix(f"Day {day}, ")
+    match star_data:
+        case 'two stars': return 2
+        case 'one star': return 1
+        case _: return 0
+    
+    
+def fetch_answer(year: int, day: int, part: int, session: requests.Session | None = None) -> str:
+    if session is None: session = generate_session()
+    soup = BeautifulSoup(
+        session.get(f"https://adventofcode.com/{year}/day/{day}").text,
+        "html.parser"
+    )
+    solution_tags = soup.main.find_all('p', recursive=False)[:2]
+    return solution_tags[part-1].code.text
+    
 
 
 def post_answer(year: int, day: int, answer: str, part: int, session: requests.Session | None = None) -> None:
     if 1 > part or 2 < part: raise ValueError(f'Can not post answer to part {part}.')
     url = f"https://adventofcode.com/{year}/day/{day}"
-    if session is None:
-        session = requests.Session()
-        session.cookies.set('session', os.getenv('SESSION_COOKIE'))
+    if session is None: session = generate_session()
     response = session.post(
         url + "/answer", 
         data = {'level': part, 'answer': answer}
