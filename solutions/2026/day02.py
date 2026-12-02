@@ -1,4 +1,4 @@
-
+from collections import Counter
 TEST = True
 
 
@@ -20,18 +20,9 @@ def part1(data: str) -> str:
 
 
 def part2(data: str) -> str:
-    program = list(data)
-    new_program = []
-    i1 = 0
-    order = ['r', 'v', 'b', 'g', 'y', 'o']
-    while len(new_program) < len(data):
-        i2 = 0
-        while i2 < len(program):
-            if program[i2] == order[i1]:
-                new_program.append(program.pop(i2))
-            else:
-                i2 += 1
-        i1 += 1
+    order = "rvbgyo"
+    counts = Counter(data)
+    new_program = ''.join([c * counts[c] for c in order])
     return part1(new_program)
 
 
