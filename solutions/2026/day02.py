@@ -8,9 +8,7 @@ def part1(data: str) -> str:
 
     total = 0
     for instruction in data:
-        if current == instruction:
-            total += 6
-        elif positions[current] < positions[instruction]:
+        if positions[current] < positions[instruction]:
             total += positions[instruction] - positions[current]
         else:
             total += (6 - positions[current]) + positions[instruction]
