@@ -5,14 +5,14 @@
 ## Lösningar:
 
 <!-- AOC_PROGRESS_START -->
-## 2026
+### 2026
 | Dag                                                            | Stjärnor   | Lösning                             |
 |----------------------------------------------------------------|------------|-------------------------------------|
 | [1. Dusty Shed](https://adventofcode.com/2026/day/1)           | ⭐⭐         | [day01.py](solutions/2026/day01.py) |
 | [2. Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐         | [day02.py](solutions/2026/day02.py) |
 | [3. Foggy Forest](https://adventofcode.com/2026/day/3)         | ⭐⭐         | [day03.py](solutions/2026/day03.py) |
 
-## 2025
+### 2025
 | Dag                                                             | Stjärnor   | Lösning                             |
 |-----------------------------------------------------------------|------------|-------------------------------------|
 | [1. Secret Entrance](https://adventofcode.com/2025/day/1)       | ⭐⭐         | [day01.py](solutions/2025/day01.py) |
@@ -28,7 +28,7 @@
 | [11. Reactor](https://adventofcode.com/2025/day/11)             | ⭐⭐         | [day11.py](solutions/2025/day11.py) |
 | [12. Christmas Tree Farm](https://adventofcode.com/2025/day/12) | ⭐⭐         | [day12.py](solutions/2025/day12.py) |
 
-## 2024
+### 2024
 | Dag                                                                | Stjärnor   | Lösning                             |
 |--------------------------------------------------------------------|------------|-------------------------------------|
 | [1. Historian Hysteria](https://adventofcode.com/2024/day/1)       | ⭐⭐         | [day01.py](solutions/2024/day01.py) |
@@ -57,7 +57,7 @@
 | [24. Crossed Wires](https://adventofcode.com/2024/day/24)          |            | —                                   |
 | [25. Code Chronicle](https://adventofcode.com/2024/day/25)         |            | —                                   |
 
-## 2023
+### 2023
 | Dag                                                                       | Stjärnor   | Lösning                             |
 |---------------------------------------------------------------------------|------------|-------------------------------------|
 | [1. Trebuchet?!](https://adventofcode.com/2023/day/1)                     | ⭐⭐         | [day01.py](solutions/2023/day01.py) |
@@ -86,7 +86,7 @@
 | [24. Never Tell Me The Odds](https://adventofcode.com/2023/day/24)        |            | —                                   |
 | [25. Snowverload](https://adventofcode.com/2023/day/25)                   |            | —                                   |
 
-## 2022
+### 2022
 | Dag                                                                  | Stjärnor   | Lösning                             |
 |----------------------------------------------------------------------|------------|-------------------------------------|
 | [1. Calorie Counting](https://adventofcode.com/2022/day/1)           | ⭐⭐         | [day01.py](solutions/2022/day01.py) |
@@ -115,7 +115,7 @@
 | [24. Blizzard Basin](https://adventofcode.com/2022/day/24)           |            | —                                   |
 | [25. Full of Hot Air](https://adventofcode.com/2022/day/25)          |            | —                                   |
 
-## 2021
+### 2021
 | Dag                                                                 | Stjärnor   | Lösning                             |
 |---------------------------------------------------------------------|------------|-------------------------------------|
 | [1. Sonar Sweep](https://adventofcode.com/2021/day/1)               | ⭐⭐         | [day01.py](solutions/2021/day01.py) |
@@ -144,7 +144,7 @@
 | [24. Arithmetic Logic Unit](https://adventofcode.com/2021/day/24)   |            | —                                   |
 | [25. Sea Cucumber](https://adventofcode.com/2021/day/25)            |            | —                                   |
 
-## 2020
+### 2020
 | Dag                                                                 | Stjärnor   | Lösning                             |
 |---------------------------------------------------------------------|------------|-------------------------------------|
 | [1. Report Repair](https://adventofcode.com/2020/day/1)             | ⭐⭐         | [day01.py](solutions/2020/day01.py) |
@@ -173,7 +173,7 @@
 | [24. Lobby Layout](https://adventofcode.com/2020/day/24)            |            | —                                   |
 | [25. Combo Breaker](https://adventofcode.com/2020/day/25)           | ⭐          | —                                   |
 
-## 2015
+### 2015
 | Dag                                                                              | Stjärnor   | Lösning                             |
 |----------------------------------------------------------------------------------|------------|-------------------------------------|
 | [1. Not Quite Lisp](https://adventofcode.com/2015/day/1)                         | ⭐⭐         | [day01.py](solutions/2015/day01.py) |
