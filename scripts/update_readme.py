@@ -37,7 +37,7 @@ def generate_year_table(year: int, session: Session) -> str:
 
     rows = [generate_day_row(day, star_count) for day, star_count in sorted(stars.items())]
     table = tabulate(rows, headers=["Dag", "Stjärnor", "Lösning"], tablefmt="github")
-    return f"## {year}\n{table}\n"
+    return f"### {year}\n{table}\n"
 
 
 def generate_markdown(session: Session) -> str:
