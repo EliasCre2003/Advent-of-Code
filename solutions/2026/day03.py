@@ -2,26 +2,6 @@
 from toolbox.grid import *
 
 TEST = True
-
-
-def find_square(start_x: int, start_y: int, grid: Grid[str]) -> int:
-    total = 0
-    # top = [x for x in range(start_x+1, grid.width) if grid.get(x, start_y) == '#']
-    # for x in top:
-    #     try:
-    #         if grid.get(start_x, start_y+(x-start_x)) == grid.get(x, start_y+(x-start_x)) == "#":
-    #             total += 1
-    #     except:
-    #         pass
-    # return total
-    # for d in range(1, grid.width - start_x):
-    return sum(
-        '#' ==
-        grid.get(start_x + d, start_y) == 
-        grid.get(start_x, start_y + d) == 
-        grid.get(start_x + d, start_y + d)        
-        for d in range(1, min(grid.width - start_x, grid.height - start_y))
-    )
             
 
 def part1(data: str) -> str:
@@ -30,13 +10,50 @@ def part1(data: str) -> str:
     for y in range(grid_map.height):
         for x in range(grid_map.width):
             if grid_map.get(x,y) == '.': continue
-            total += find_square(x, y, grid_map)
+            total += sum(
+                '#' ==
+                grid_map.get(x + l, y) == 
+                grid_map.get(x, y + l) == 
+                grid_map.get(x + l, y + l)        
+                for l in range(1, min(grid_map.width - x, grid_map.height - y))
+            )
     return total
-            
+
+
+def corners(dx, dy):
+    return [
+        (dx, dy),
+        (dx-dy, dy+dx),
+        (-dy, dx)
+    ]
+
+
+def check_square(start_coords: tuple[int, int], top_line_delta: tuple[int, int], grid: Grid[str]) -> bool:
+    for dx, dy in corners(*top_line_delta):
+        if grid.get(
+            start_coords[0] + dx, 
+            start_coords[1] + dy
+        ) != '#':
+            return False
+    return True
+
+
+def find_all_squares(start_x: int, start_y: int, grid: Grid[str]) -> int:
+    total = 0
+    for dy in range(grid.height - start_y):
+        for dx in range(1, grid.width - start_x):
+            total += check_square((start_x, start_y), (dx, dy), grid)
+    return total
 
 
 def part2(data: str) -> str:
-    ...
+    grid_map = from_string(data)
+    total = 0
+    for y in range(grid_map.height):
+        for x in range(grid_map.width):
+            if grid_map.get(x, y) != '#': continue
+            total += find_all_squares(x, y, grid_map)
+    return total
 
 
 def load_input(test: bool = False) -> str:

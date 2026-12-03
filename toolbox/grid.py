@@ -15,10 +15,11 @@ class Grid[T]:
     def _valid_coord(self, x: int, y: int) -> bool:
         return (0 <= x < self.width) and (0 <= y < self.height)
 
-    def get(self, x: int, y: int) -> T:
+    def get(self, x: int, y: int) -> T | None:
         if self._valid_coord(x, y):
             return self._grid[y][x]
-        raise ValueError(f"Invalid coordinates ({x}, {y}) for grid of size ({self.width}, {self.height})")
+        return None
+        # raise ValueError(f"Invalid coordinates ({x}, {y}) for grid of size ({self.width}, {self.height})")
 
     def set(self, x: int, y: int, val: T):
         if not self._valid_coord(x, y):
