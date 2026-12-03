@@ -1,5 +1,7 @@
 *input.txt
 .vscode/
-__pycache__/
+.agents/
 .env
 .venv/
+__pycache__/
+.agyignore

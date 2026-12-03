@@ -5,7 +5,8 @@ from bs4 import BeautifulSoup  # pip install bs4
 import json
 from datetime import date
 
-from template import generate_template
+from scripts.template import generate_template
+from scripts.aoc import *
 
 
 MAIN_PYTHON_FILENAME = 'main.py'
@@ -14,55 +15,6 @@ TEST_INPUT_FILENAME = 'test.txt'
 ADD_TO_VSCODE_LAUNCH_FILE = True
 
 
-def generate_url(day: int, year: int) -> str:
-    return f'https://adventofcode.com/{year}/day/{day}'
-
-
-def fetch_day_soup(day: int, year: int, session = requests.Session(), cache: dict[tuple[int, int]: BeautifulSoup] = {}, force_refetch: bool = False) -> BeautifulSoup:
-    if (uid := (day, year)) in cache and not force_refetch:
-        return cache[(day, year)]
-    url = generate_url(day, year)
-    response = session.get(url)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.text, 'html.parser')
-    cache[uid] = soup
-    return soup
-
-
-def fetch_day_title(day: int, year: int, session = requests.Session()) -> str:
-    soup = fetch_day_soup(day, year, session)
-    h2 = soup.select_one('body > main > article > h2')
-    if not h2:
-        raise RuntimeError('Could not find puzzle title element.')
-    title: str = h2.text
-    return f'{str(day)}. {title.removeprefix(f'--- Day {day}: ').removesuffix(' ---')}'
-
-
-def fetch_day_test(day: int, year: int, session = requests.Session()) -> str:
-    soup = fetch_day_soup(day, year, session = requests.Session())
-    code = soup.select_one('body > main > article > pre > code')
-    if not code:
-        raise RuntimeError('Could not find puzzle test input')
-    return code.text
-
-
-def fetch_day_input(day: int, year: int, session = requests.Session()) -> str:
-    url = f'{generate_url(day, year)}/input'
-    response = session.get(url)
-    if response.status_code == 200: return response.text
-    else: raise RuntimeError(f'Failed to fetch input: HTTP {response.status_code}')
-        
-def save_day_input(day: int, year: int, input: str):
-    directory = f"inputs/{year}"
-    os.makedirs(directory, exist_ok=True)
-    with open(f"{directory}/day{day:02d}_input.txt", 'w') as f:
-        f.write(input)
-
-def save_day_test(day: int, year: int, input: str):
-    directory = f"inputs/{year}"
-    os.makedirs(directory, exist_ok=True)
-    with open(f"{directory}/day{day:02d}_test.txt", 'w') as f:
-        f.write(input)
 
 def get_template_code():
     with open('template.py', 'r') as f:
@@ -193,7 +145,7 @@ def main():
         except Exception as e:
             print(f'Error: could not add to launch.json: {e}')
 
-    print(f'Done, you can access the instructions for this day at {generate_url(day, year)}')
+    print(f'Done, you can access the instructions for this day at {generate_day_url(year, day)}')
 
 
 if __name__ == '__main__':
