@@ -1,4 +1,3 @@
-from collections import Counter
 TEST = True
 
 
@@ -18,10 +17,7 @@ def part1(data: str) -> str:
 
 
 def part2(data: str) -> str:
-    order = "rvbgyo"
-    counts = Counter(data)
-    return sum(6 * counts[c] - 1 for c in order) + 1
-
+    return 6 * len(data) - len(set(data))
 
 def load_input(test: bool = False) -> str:
     with open(f'inputs/2026/day02_{"test" if test else "input"}.txt', 'r') as f:
