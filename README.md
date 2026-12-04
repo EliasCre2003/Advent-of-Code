@@ -159,7 +159,7 @@
 | [9. Encoding Error](https://adventofcode.com/2020/day/9)            | ⭐⭐         | [day09.py](solutions/2020/day09.py) |
 | [10. Adapter Array](https://adventofcode.com/2020/day/10)           | ⭐⭐         | [day10.py](solutions/2020/day10.py) |
 | [11. Seating System](https://adventofcode.com/2020/day/11)          | ⭐⭐         | [day11.py](solutions/2020/day11.py) |
-| [12. Rain Risk](https://adventofcode.com/2020/day/12)               |            | —                                   |
+| [12. Rain Risk](https://adventofcode.com/2020/day/12)               | ⭐⭐         | [day12.py](solutions/2020/day12.py) |
 | [13. Shuttle Search](https://adventofcode.com/2020/day/13)          |            | —                                   |
 | [14. Docking Data](https://adventofcode.com/2020/day/14)            |            | —                                   |
 | [15. Rambunctious Recitation](https://adventofcode.com/2020/day/15) |            | —                                   |
