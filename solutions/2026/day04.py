@@ -14,9 +14,9 @@ def test_inst_len(length: int, barcode: str) -> bool:
 
 
 def min_instruction(barcode: str) -> int:
-        for inst_len in range(1, len(barcode)):
-            if test_inst_len(inst_len, barcode): return inst_len
-        return len(barcode)
+    for inst_len in range(1, len(barcode)):
+        if test_inst_len(inst_len, barcode): return inst_len
+    return len(barcode)
 
     
 def part1(data: str) -> str:
