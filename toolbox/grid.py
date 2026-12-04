@@ -4,6 +4,18 @@ import copy
 
 
 class Grid[T]:
+
+    NEIGHBOURS4_COORDS = [
+        (0,1), (1, 0), 
+        (0, -1), (-1, 0)
+    ]
+
+    NEIGHBOURS8_COORDS = [
+        (-1,-1), (0, -1), (1, -1),
+        (-1, 0),          (1, 0),
+        (-1, 1), (0, 1),  (1, 1)
+    ]
+
     def __init__(self, data: list[list[T]]):
         w = len(data[0])
         for row in data[1:]:
@@ -31,10 +43,7 @@ class Grid[T]:
 
     def neighbours4(self, x: int, y: int) -> list[T]: 
         neigbours: list[T] = []
-        for dx, dy in [
-            (0,1), (1, 0), 
-            (0, -1), (-1, 0)
-        ]:
+        for dx, dy in Grid.NEIGHBOURS4_COORDS:
             try:
                 neigbours.append(self.get(x + dx, y + dy))
             except ValueError: pass
@@ -43,11 +52,7 @@ class Grid[T]:
 
     def neighbours8(self, x: int, y: int) -> list[T]: 
         neigbours: list[T] = []
-        for dx, dy in [
-            (-1,-1), (0, -1), (1, -1),
-            (-1, 0),          (1, 0),
-            (-1, 1), (0, 1),  (1, 1)
-        ]:
+        for dx, dy in Grid.NEIGHBOURS8_COORDS:
             try:
                 neigbours.append(self.get(x + dx, y + dy))
             except ValueError: pass
