@@ -1,16 +1,9 @@
 from pathlib import Path
-
 from dotenv import load_dotenv
 from requests import Session
 from tabulate import tabulate
 
-from scripts.aoc import (
-    all_years,
-    fetch_day_title,
-    fetch_stars,
-    generate_day_url,
-    generate_session,
-)
+from toolbox.aoc import *
 
 START_MARKER = "<!-- AOC_PROGRESS_START -->"
 END_MARKER = "<!-- AOC_PROGRESS_END -->"

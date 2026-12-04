@@ -6,7 +6,7 @@ from requests import Session
 import os
 from dotenv import load_dotenv
 
-from scripts.aoc import *
+from toolbox.aoc import *
 
 
 def run(year: int, day: int, part: int | None = None, test: bool = True, submit: bool = False, session: Session | None = None) -> None:

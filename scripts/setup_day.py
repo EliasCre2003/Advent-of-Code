@@ -6,7 +6,7 @@ import json
 from datetime import date
 
 from scripts.template import generate_template
-from scripts.aoc import *
+from toolbox.aoc import *
 
 
 MAIN_PYTHON_FILENAME = 'main.py'
