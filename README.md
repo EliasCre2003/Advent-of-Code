@@ -11,7 +11,7 @@
 | [1. Dusty Shed](https://adventofcode.com/2026/day/1)           | ⭐⭐         | [day01.py](solutions/2026/day01.py) |
 | [2. Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐         | [day02.py](solutions/2026/day02.py) |
 | [3. Foggy Forest](https://adventofcode.com/2026/day/3)         | ⭐⭐         | [day03.py](solutions/2026/day03.py) |
-| [4. Perilous Pier](https://adventofcode.com/2026/day/4)        |            | —                                   |
+| [4. Perilous Pier](https://adventofcode.com/2026/day/4)        | ⭐⭐         | [day04.py](solutions/2026/day04.py) |
 
 ### 2025
 | Dag                                                             | Stjärnor   | Lösning                             |
