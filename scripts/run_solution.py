@@ -110,8 +110,7 @@ def main():
     parser.add_argument("-t", "--test", action="store_true")
     parser.add_argument("-s", "--submit", action="store_true")
     args = parser.parse_args()
-    session = Session()
-    session.cookies.set('session', os.getenv('SESSION_COOKIE'))
+    session = generate_session()
     run(args.year, args.day, args.part, args.test, args.submit, session)
 
 

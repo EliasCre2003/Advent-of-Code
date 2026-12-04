@@ -56,7 +56,7 @@ def main():
     load_dotenv()
     session = requests.Session()
     try:
-        session_cookie = os.getenv('SESSION_COOKIE')
+        session_cookie = os.getenv('AOC_SESSION')
         have_cookie = session_cookie is not None
         if have_cookie:
             session.cookies.set('session', session_cookie)
