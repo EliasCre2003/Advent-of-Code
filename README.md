@@ -12,6 +12,7 @@
 | [2. Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐         | [day02.py](solutions/2026/day02.py) |
 | [3. Foggy Forest](https://adventofcode.com/2026/day/3)         | ⭐⭐         | [day03.py](solutions/2026/day03.py) |
 | [4. Perilous Pier](https://adventofcode.com/2026/day/4)        | ⭐⭐         | [day04.py](solutions/2026/day04.py) |
+| [5. Rhythmic Factory](https://adventofcode.com/2026/day/5)     | ⭐          | —                                   |
 
 ### 2025
 | Dag                                                             | Stjärnor   | Lösning                             |
@@ -160,7 +161,7 @@
 | [10. Adapter Array](https://adventofcode.com/2020/day/10)           | ⭐⭐         | [day10.py](solutions/2020/day10.py) |
 | [11. Seating System](https://adventofcode.com/2020/day/11)          | ⭐⭐         | [day11.py](solutions/2020/day11.py) |
 | [12. Rain Risk](https://adventofcode.com/2020/day/12)               | ⭐⭐         | [day12.py](solutions/2020/day12.py) |
-| [13. Shuttle Search](https://adventofcode.com/2020/day/13)          |            | —                                   |
+| [13. Shuttle Search](https://adventofcode.com/2020/day/13)          | ⭐          | [day13.py](solutions/2020/day13.py) |
 | [14. Docking Data](https://adventofcode.com/2020/day/14)            |            | —                                   |
 | [15. Rambunctious Recitation](https://adventofcode.com/2020/day/15) |            | —                                   |
 | [16. Ticket Translation](https://adventofcode.com/2020/day/16)      |            | —                                   |
