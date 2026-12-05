@@ -1,3 +1,4 @@
+import sys
 
 TEST = True
 
@@ -29,24 +30,40 @@ def eval_sequence(sequence: list[str]) -> int:
         value = handle_op(op, value)
     return value
 
+
+
 def part1(data: str) -> str:
-    ops = data.split(' ')
-    sequences = []
-    for op1 in ops:
-        for op2 in ops:
-            for op3 in ops:
-                sequences.append([op1, op2, op3])
-    return sum(set(map(eval_sequence, sequences)))
 
+    def all_values(ops: list[str], max_depth: int, depth: int = 0, value: int = 0) -> set[int]:
+        if depth == max_depth: return {value}
+        return set().union(*(
+            all_values(
+                ops,
+                max_depth, 
+                depth + 1, 
+                handle_op(op, value)
+            )
+            for op in ops
+        ))
 
-    
-
-    
-
+    return sum(all_values(data.split(' '), 3))
 
 
 def part2(data: str) -> str:
-    ...
+    sys.setrecursionlimit(9999999)
+    visited: set[int] = set()
+    ops = data.split(' ')
+    
+    def generate_all_values(value: int = 0):
+        visited.add(value)
+        for op in ops:
+            new_value = handle_op(op, value)
+            if new_value > 9999: continue
+            if new_value in visited: continue
+            generate_all_values(new_value)
+
+    generate_all_values()
+    return sum(visited)
 
 
 def load_input(test: bool = False) -> str:
@@ -62,4 +79,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-    # print(eval_sequence(["[9]", "[*9]", "[1->9]"]))
