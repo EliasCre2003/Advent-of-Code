@@ -75,7 +75,9 @@ def part2(data: str) -> str:
     known_points: dict[int, tuple[int, int]] = {}
     for light in light_map:
         possible = set.intersection(*(
-            generate_possible_coordinates(anchors[i][1], manhattan_dist(anchors[i][0], light, light_map))
+            generate_possible_coordinates(
+                anchors[i][1], 
+                manhattan_dist(anchors[i][0], light, light_map))
             for i in range(3)
         ))
         if len(possible) == 1:
@@ -90,7 +92,9 @@ def part2(data: str) -> str:
     for light in light_map:
         if light in known_points: continue
         possible = set.intersection(*(
-            generate_possible_coordinates(anchors[i][1], manhattan_dist(anchors[i][0], light, light_map))
+            generate_possible_coordinates(
+                anchors[i][1], 
+                manhattan_dist(anchors[i][0], light, light_map))
             for i in range(4)
         ))
         if len(possible) != 1: continue
