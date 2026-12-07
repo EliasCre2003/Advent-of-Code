@@ -7,6 +7,7 @@ debugpy==1.8.22
 dotenv==0.9.9
 idna==3.20
 importlib==1.0.4
+pygame-ce==2.5.8
 python-dotenv==1.2.4
 requests==2.34.2
 soupsieve==4.1.2
