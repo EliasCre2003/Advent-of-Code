@@ -36,23 +36,15 @@ def generate_possible_coordinates(coord: tuple[int, int], dist: int) -> set[tupl
     
 
 def part1(data: str) -> str:
-    
     light_map = gen_light_map(map(parse_line, data.splitlines()))
-    
-    @cache
-    def dist_to_edge(start_id: int) -> int:
-        queue = deque([(0, start_id)])
-        visited = {start_id}
-        while queue:
-            dist, light = queue.popleft()
-            if len(light_map[light]) < 4:
-                return dist
-            for new_light in light_map[light]:
-                if new_light in visited: continue
-                visited.add(new_light)
-                queue.append((dist + 1, new_light))
-    
-    _, light = max((dist_to_edge(light), light) for light in light_map)
+    queue = deque((0, id_) for id_, n in light_map.items() if len(n) < 4)
+    visited = {id_ for _, id_ in queue}
+    while queue:
+        dist, light = queue.popleft()
+        for new_light in light_map[light]:
+            if new_light in visited: continue
+            visited.add(new_light)
+            queue.append((dist + 1, new_light))
     return light
 
 
