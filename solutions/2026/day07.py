@@ -4,37 +4,13 @@ import z3
 
 TEST = False
 
-def part1(data: str) -> str:
-    lines = data.splitlines()
-
-    locations: dict[str, tuple[int, int]] = {}
-    input_length = len(lines)
-    for i in count():
-        line = lines[i % input_length]
-        name, _ = line.split(' ', maxsplit=1)
-        if name in locations: continue
-        if 'at' in line:
-            coord = map(int, line.split(' ')[-1].split(','))
-            locations[name] = coord
-        elif 'from' in line:
-            relative = line.split(' ')[-1]
-            if relative not in locations: continue
-            dx, dy = map(int, line.split(' ')[2].split(','))
-            rel_x, rel_y = locations[relative]
-            locations[name] = rel_x + dx, rel_y + dy
-        else:
-            loc1, loc2 = line.split('between ')[1].split(' and ')
-            if loc1 not in locations or loc2 not in locations:
-                continue
-            (x1, y1), (x2, y2) = locations[loc1], locations[loc2]
-            locations[name] = (x1 + x2) // 2, (y1 + y2) // 2
-        
-        if name == 'SHOVEL': 
-            x, y = locations[name]
-            return f"{x},{y}"
-
 
 class Coord:
+
+    @staticmethod
+    def variable(name: str, dtype=z3.Reals) -> Coord:
+        return Coord(*dtype(f"{name}_x {name}_y"))
+
     def __init__(self, x, y):
         self.x = x
         self.y = y
@@ -55,30 +31,41 @@ class Coord:
         return z3.And(self.x == other.x, self.y == other.y)
 
 
-def part2(data: str) -> str:
+@cache
+def solve_input(data: str) -> z3.ModelRef:
     solver = z3.Solver()
-    make_coord = lambda name: Coord(*z3.Reals(f"{name}_x {name}_y"))
-    X = Coord(*z3.Reals(f"X_x X_y"))
     for i, line in enumerate(data.splitlines(), 1):
         name, _ = line.split(' ', maxsplit=1)
         label = f"L{i}: {line}"
-        a = make_coord(name)
+        a = Coord.variable(name)
         if 'at' in line:
             x, y = map(int, line.split(' ')[-1].split(','))
             solver.assert_and_track(a == Coord(x, y), label)
         elif 'from' in line:
             relative = line.split(' ')[-1]
-            b = make_coord(relative)
+            b = Coord.variable(relative)
             dx, dy = map(int, line.split(' ')[2].split(','))
             solver.assert_and_track(a == b + Coord(dx, dy), label)
         else:
             loc1, loc2 = line.split('between ')[1].split(' and ')
-            b, c = make_coord(loc1), make_coord(loc2)
+            b, c = Coord.variable(loc1), Coord.variable(loc2)
             solver.assert_and_track(2 * a == b + c, label)
 
     solver.check()
+    return solver.model()
 
-    model = solver.model()
+
+def part1(data: str) -> str:
+    model = solve_input(data)
+    X = Coord.variable('SHOVEL')
+    x = model[X.x].as_long()
+    y = model[X.y].as_long()
+    return f"{x},{y}"
+
+
+def part2(data: str) -> str:
+    model = solve_input(data)
+    X = Coord.variable('X')
     x = model[X.x].as_long()
     y = model[X.y].as_long()
     return f"{x},{y}"
