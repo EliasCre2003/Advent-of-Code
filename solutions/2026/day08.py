@@ -1,5 +1,7 @@
-from math import sqrt
-TEST = True
+from math import sqrt, ceil
+
+
+TEST = False
 
 
 def parse_input(data: str) -> tuple[str, int, int]:
@@ -11,44 +13,41 @@ def parse_input(data: str) -> tuple[str, int, int]:
     )
 
 
-def next_step(seed: str, step: int) -> tuple[str, int]:
-    i = step - 1
-    part = ''.join(reversed(seed[i:2*i+1]))
-    return seed + part, step + 1
+def min_step_for_index(seed_size: int, index: int) -> int:
+    return ceil(-0.5 + sqrt(0.25 + 2 * (index - seed_size)))
 
 
-def index_approach(index_seq: list[int], step: int):
-    i = step - 1
-    part = list(reversed(index_seq[i:2*i+1]))
-    return index_seq + part
+def length_at_step(step: int, seed_size: int) -> int:
+    return int(step * (step + 1) / 2 + seed_size)
 
 
-def brute_force(seed: str, pass_start: int, pass_length: int) -> str:
-    step = 1
-    while len(seed) < pass_length + pass_start:
-        seed, step = next_step(seed, step)
-    return seed[pass_start-1:pass_start+pass_length-1]
+def local_index(step: int, index: int, seed_size: int) -> str:
+    while index >= seed_size:
+        cur_length = length_at_step(step, seed_size)
+        if index >= cur_length - step:
+            reverse_start = cur_length - step
+            offset = index - reverse_start
+            index = 2 * step - offset - 2
+        step -= 1
+    return index
 
+
+def solution(seed: int, pass_start: int, pass_length: int) -> str:
+    n = min_step_for_index(len(seed), pass_start + pass_length - 2)
+    return ''.join(
+        seed[local_index(n, i, len(seed))] 
+        for i in range(pass_start-1, pass_start + pass_length - 1))
 
 
 def part1(data: str) -> str:
-    return brute_force(*parse_input(data))
+    return solution(*parse_input(data))
 
 
 def part2(data: str) -> str:
     seed, pass_start, pass_length = parse_input(data)
     pass_start += 100000000000000
-    # return brute_force(seed, pass_start, pass_length)
-    step = 1
-    index_seq = list(range(8))
-    while len(index_seq) < pass_length + pass_start:
-        index_seq = index_approach(index_seq, step)
-        step += 1
-        if step % 1_000 == 0:
-            print(100 * len(index_seq) / (pass_length + pass_start))
-    indices = index_seq[pass_start-1:pass_start+pass_length-1]
-    return ''.join(seed[i] for i in indices)
-
+    return solution(seed, pass_start, pass_length)
+    
 
 def load_input(test: bool = False) -> str:
     with open(f'inputs/2026/day08_{"test" if test else "input"}.txt', 'r') as f:
@@ -62,9 +61,10 @@ def main():
 
 
 if __name__ == '__main__':
-    # main()
-    index_seq = list(range(1, 9))
-    print(index_seq)
-    for step in range(1, 100):
-        index_seq = index_approach(index_seq, step)
-        print(index_seq[-16])
+    main()
+    # seed = 'abcde'
+    # pass_start = 12
+    # pass_length = 4
+    # # print(final_step_num(5, 7, 2))
+    # n = final_step_num(len(seed), pass_start, pass_length)
+    # print(''.join(seed[local_index(n, i, len(seed))] for i in range(pass_start-1, pass_start + pass_length - 1)))
