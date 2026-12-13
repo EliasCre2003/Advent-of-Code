@@ -17,7 +17,7 @@
 | [7. Lava Flows](https://adventofcode.com/2026/day/7)              | ⭐⭐         | [day07.py](solutions/2026/day07.py) |
 | [8. Word Pass](https://adventofcode.com/2026/day/8)               | ⭐⭐         | [day08.py](solutions/2026/day08.py) |
 | [9. Peaceful Parlor](https://adventofcode.com/2026/day/9)         | ⭐          | [day09.py](solutions/2026/day09.py) |
-| [10. Icy Expanse](https://adventofcode.com/2026/day/10)           |            | —                                   |
+| [10. Icy Expanse](https://adventofcode.com/2026/day/10)           |            | [day10.py](solutions/2026/day10.py) |
 | [11. Sprawling Warehouse](https://adventofcode.com/2026/day/11)   |            | —                                   |
 | [12. Unfathomable Workshop](https://adventofcode.com/2026/day/12) |            | —                                   |
 
